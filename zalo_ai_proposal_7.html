@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề xuất Giải pháp AI — Zalo Group Intelligence · KAS Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0d0d0d;
+  --white: #f8f6f1;
+  --accent: #1a5cff;
+  --accent-light: #e8eeff;
+  --green: #00875a;
+  --green-light: #e3f5ee;
+  --amber: #b45309;
+  --amber-light: #fef3c7;
+  --red: #c0392b;
+  --red-light: #fdecea;
+  --gray-100: #f4f3ef;
+  --gray-200: #e8e6e0;
+  --gray-300: #d0cec8;
+  --gray-400: #9e9c96;
+  --gray-600: #575550;
+  --gray-800: #2a2926;
+  --border: 1px solid var(--gray-200);
+  --radius: 8px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* PRINT */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; font-size: 12px; }
+  .page-break { page-break-before: always; }
+  section { break-inside: avoid; }
+}
+
+/* LAYOUT */
+.container { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+
+/* COVER */
+.cover {
+  background: var(--black);
+  color: var(--white);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 40px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.cover-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.cover-title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  max-width: 580px;
+}
+.cover-title span { color: #5c8bff; }
+.cover-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  max-width: 480px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 28px;
+}
+.meta-item { }
+.meta-label { font-size: 10px; font-family: 'Space Mono', monospace; color: rgba(255,255,255,0.3); letter-spacing:.08em; text-transform:uppercase; margin-bottom: 4px; }
+.meta-value { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); }
+
+/* NAV */
+.nav {
+  background: white;
+  border-bottom: var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  justify-content: space-between;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  padding: 0 16px 0 0;
+  border-right: var(--border);
+  margin-right: 4px;
+  letter-spacing: .04em;
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-item {
+  padding: 13px 11px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--gray-400);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-item:hover, .nav-item.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* SECTIONS */
+section { padding: 52px 0; border-bottom: var(--border); }
+section:last-child { border-bottom: none; }
+
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.section-sub {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin-bottom: 32px;
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* PROBLEM CARDS */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.problem-card {
+  background: var(--gray-100);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  border: var(--border);
+}
+.problem-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius);
+  background: var(--red-light);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+.problem-icon.amber { background: var(--amber-light); }
+.problem-icon.blue { background: var(--accent-light); }
+.problem-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.problem-desc { font-size: 12.5px; color: var(--gray-600); line-height: 1.6; }
+
+/* SOLUTION OVERVIEW */
+.solution-banner {
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.solution-banner-icon { font-size: 32px; flex-shrink: 0; }
+.solution-banner-title { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.solution-banner-sub { font-size: 13px; opacity: .85; line-height: 1.6; }
+
+/* COMPARISON TABLE */
+.cmp-wrap { overflow-x: auto; margin-bottom: 24px; }
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 680px;
+}
+.cmp-table th {
+  background: var(--gray-100);
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  border: var(--border);
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.cmp-table td {
+  padding: 10px 14px;
+  border: var(--border);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.cmp-table tr:hover td { background: var(--gray-100); }
+.cmp-table .col-crit { background: var(--gray-100); font-weight: 500; font-size: 12px; width: 18%; }
+.cmp-table .rec-col { border-left: 2px solid var(--accent) !important; border-right: 2px solid var(--accent) !important; }
+.cmp-table .rec-head { border-top: 2px solid var(--accent) !important; border-left: 2px solid var(--accent) !important; border-right: 2px solid var(--accent) !important; }
+.cmp-table .rec-last { border-bottom: 2px solid var(--accent) !important; border-left: 2px solid var(--accent) !important; border-right: 2px solid var(--accent) !important; }
+.badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+.badge-blue { background: var(--accent-light); color: var(--accent); }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-gray { background: var(--gray-200); color: var(--gray-600); }
+.dot-g::before { content:'●'; color: var(--green); margin-right: 5px; font-size: 9px; }
+.dot-y::before { content:'●'; color: #d97706; margin-right: 5px; font-size: 9px; }
+.dot-r::before { content:'●'; color: var(--red); margin-right: 5px; font-size: 9px; }
+.score-bar-wrap { display:flex; align-items:center; gap:6px; margin-top:4px; }
+.score-track { flex:1; height:4px; background:var(--gray-200); border-radius:2px; overflow:hidden; }
+.score-fill { height:4px; border-radius:2px; }
+.score-num { font-size:11px; font-weight:600; min-width:26px; text-align:right; color:var(--gray-600); }
+.group-row td { background: var(--gray-100) !important; font-size: 10px; font-weight: 700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray-400); padding: 6px 14px; }
+.total-row td { background: var(--gray-100) !important; font-weight:600; }
+.total-score { font-size: 22px; font-weight: 700; }
+
+/* PROCESS TABLE */
+.phase-banner {
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.phase-1 { background: var(--accent-light); color: var(--accent); }
+.phase-2 { background: var(--green-light); color: var(--green); }
+.process-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 28px;
+}
+.process-table th {
+  background: var(--gray-100);
+  padding: 9px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  border: var(--border);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--gray-600);
+}
+.process-table td {
+  padding: 11px 12px;
+  border: var(--border);
+  vertical-align: top;
+  line-height: 1.65;
+}
+.process-table tr:hover td { background: var(--gray-100); }
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 10px; font-weight: 700;
+  margin-right: 6px; flex-shrink: 0;
+}
+.step-b { background: var(--accent-light); color: var(--accent); }
+.step-g { background: var(--green-light); color: var(--green); }
+.step-name { font-weight: 600; font-size: 12.5px; }
+.step-sub { font-size: 11px; color: var(--gray-400); margin-top: 1px; }
+.time-chip {
+  display: inline-block;
+  background: var(--gray-100);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Space Mono', monospace;
+  white-space: nowrap;
+}
+.note-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 12.5px;
+  color: #92400e;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.note-box strong { font-weight: 600; }
+
+/* TIMELINE */
+.timeline-grid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gray-100);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.tl-name { font-size: 12.5px; font-weight: 600; min-width: 140px; flex-shrink: 0; }
+.tl-track {
+  flex: 1;
+  height: 22px;
+  background: var(--gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.tl-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+.tl-text { font-size: 11px; font-weight: 600; color: white; white-space: nowrap; }
+.tl-note { font-size: 11px; color: var(--gray-400); min-width: 120px; flex-shrink: 0; text-align: right; }
+
+/* COST TABLE */
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.cost-card {
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  background: white;
+}
+.cost-card-title { font-size: 12px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing:.05em; margin-bottom: 14px; }
+.cost-row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--gray-200); }
+.cost-row:last-child { border-bottom: none; }
+.cost-item { font-size: 12.5px; color: var(--gray-600); }
+.cost-amount { font-size: 13px; font-weight: 600; color: var(--black); font-family: 'Space Mono', monospace; }
+
+/* VERDICT */
+.verdict-box {
+  background: var(--black);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-top: 32px;
+}
+.verdict-title { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing:.08em; margin-bottom: 12px; }
+.verdict-text { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.8); }
+.verdict-text strong { color: white; font-weight: 600; }
+
+/* RECOMMENDATION CARD */
+.rec-card {
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.rec-card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.rec-icon { font-size: 28px; flex-shrink: 0; }
+.rec-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.rec-sub { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+.rec-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rec-point {
+  background: var(--gray-100);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.rec-point-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing:.06em; color: var(--gray-400); margin-bottom: 4px; }
+.rec-point-val { font-size: 13px; font-weight: 600; color: var(--black); }
+
+/* CONDITIONS */
+.conditions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cond-card {
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.cond-num { font-family: 'Space Mono', monospace; font-size: 28px; font-weight: 700; color: var(--gray-200); margin-bottom: 8px; }
+.cond-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.cond-desc { font-size: 12px; color: var(--gray-600); line-height: 1.6; }
+
+/* FOOTER */
+.footer {
+  background: var(--gray-100);
+  padding: 28px 0;
+  border-top: var(--border);
+}
+.footer-inner { display: flex; justify-content: space-between; align-items: center; }
+.footer-brand { font-size: 13px; font-weight: 600; }
+.footer-note { font-size: 12px; color: var(--gray-400); }
+
+/* PRINT BTN */
+.print-btn {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  background: var(--black);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: transform .15s;
+  z-index: 200;
+}
+.print-btn:hover { transform: translateY(-2px); }
+
+@media (max-width: 680px) {
+  .problem-grid, .rec-points, .conditions-grid, .cost-grid { grid-template-columns: 1fr; }
+  .cover-title { font-size: 26px; }
+  .container { padding: 0 18px; }
+}
+
+#strategy { border-top: var(--border); }
+#strategy .container { padding-top: 56px; padding-bottom: 64px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="container">
+    <div class="cover-label">KAS Technology · Đề xuất Giải pháp · 2026</div>
+    <h1 class="cover-title">AI Intelligence<br>cho <span>Zalo Group</span><br>Khách Hàng</h1>
+    <p class="cover-sub">Giải pháp theo dõi, phân tích và cảnh báo tự động toàn bộ nội dung chat giữa nhân viên và khách hàng — giúp chăm sóc khách hàng tốt hơn, không bỏ sót thông tin.</p>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="meta-label">Người chuẩn bị</div>
+        <div class="meta-value">Dương Quang Nghị</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Phương án đề xuất</div>
+        <div class="meta-value">PA3 · Hybrid</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Timeline</div>
+        <div class="meta-value">8–12 tuần</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Chi phí ước tính</div>
+        <div class="meta-value">~500k (chưa tính chi phí Dev inhouse)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav no-print">
+  <div class="container">
+    <div class="nav-inner">
+      <span class="nav-brand">KAS</span>
+      <div class="nav-links">
+        <a class="nav-item active" href="#executive">Tóm tắt</a>
+        <a class="nav-item" href="#problem">Bài toán</a>
+        <a class="nav-item" href="#solution">Giải pháp</a>
+        <a class="nav-item" href="#comparison">So sánh PA</a>
+        <a class="nav-item" href="#process">Quy trình</a>
+        <a class="nav-item" href="#timeline">Timeline</a>
+        <a class="nav-item" href="#cost">Chi phí</a>
+        <a class="nav-item" href="#recommendation">Kết luận</a>
+        <a class="nav-item" href="#strategy">Chiến lược AI</a>
+        <a class="nav-item" href="#poc">Demo thực tế</a>
+        <a class="nav-item" href="#risk">Rủi ro & Backup</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="executive" style="background:var(--gray-100);border-bottom:var(--border);">
+  <div class="container">
+    <div class="section-label">00 · Executive Summary</div>
+    <h2 class="section-title">Tóm tắt cho lãnh đạo</h2>
+    <p class="section-sub">5 điểm cần biết trước khi đọc chi tiết.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+      <div style="background:var(--white);border:var(--border);border-left:4px solid var(--accent);border-radius:var(--radius-lg);padding:22px;">
+        <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">Vấn đề</div>
+        <div style="font-size:13.5px;color:var(--gray-800);line-height:1.75;">Hơn 100 Zalo group khách hàng đang hoạt động mà công ty không có khả năng giám sát. Thông tin trôi dẫn đến bỏ sót khiếu nại, mất điểm chăm sóc và nguy cơ mất khách hàng mà không biết lý do.</div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-left:4px solid var(--green);border-radius:var(--radius-lg);padding:22px;">
+        <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">Giải pháp đề xuất</div>
+        <div style="font-size:13.5px;color:var(--gray-800);line-height:1.75;">PA3 · Hybrid — Triển khai Desktop Agent ngay trong tuần 1 để có báo cáo nhanh, song song xây Zalo OA chính thức làm nền tảng bền vững lâu dài. Không phải chọn giữa nhanh và bền — làm được cả hai.</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;">
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--accent);line-height:1;">~500k</div>
+        <div style="font-size:11px;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;">Chi phí đầu tư 1 lần</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:3px;font-style:italic;">Chưa tính chi phí Dev inhouse</div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--green);line-height:1;">7 ngày</div>
+        <div style="font-size:11px;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;">Có kết quả đầu tiên</div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;text-align:center;">
+        <div style="font-size:28px;font-weight:700;color:var(--amber);line-height:1;">8–12 tuần</div>
+        <div style="font-size:11px;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;">Hoàn chỉnh toàn hệ thống</div>
+      </div>
+    </div>
+
+    <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:22px;">
+      <div style="font-size:11px;font-weight:700;color:var(--gray-800);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Sếp cần quyết định 3 việc</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+          <div style="font-size:12.5px;color:var(--gray-700);line-height:1.65;"><strong style="display:block;margin-bottom:2px;">Phê duyệt ngân sách</strong>Chi phí Dev inhouse cho cả 2 giai đoạn + ~500k Google Vision API. Nếu chỉ làm GĐ1, hệ thống sẽ mắc kẹt ở giải pháp tạm.</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+          <div style="font-size:12.5px;color:var(--gray-700);line-height:1.65;"><strong style="display:block;margin-bottom:2px;">Xác định người phụ trách kỹ thuật</strong>Dev nội bộ hay thuê freelance — quyết định trong tuần này để bắt đầu được ngay.</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+          <div style="font-size:12.5px;color:var(--gray-700);line-height:1.65;"><strong style="display:block;margin-bottom:2px;">Phân công người vận hành</strong>1 người chịu trách nhiệm theo dõi hệ thống và xử lý cảnh báo hàng ngày.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: BÀI TOÁN -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label">01 · Bài toán</div>
+    <h2 class="section-title">Vấn đề đang xảy ra</h2>
+    <p class="section-sub">Công ty tạo ra nhiều Zalo Group theo từng khách hàng để nhân viên hỗ trợ. Mô hình này phát sinh 3 vấn đề cốt lõi cần giải quyết.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">⚠</div>
+        <div class="problem-title">Thông tin bị trôi</div>
+        <div class="problem-desc">Quá nhiều group hoạt động song song, nhân viên bỏ sót tin nhắn khách hàng dẫn đến phàn nàn và mất điểm chăm sóc.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon amber">🔍</div>
+        <div class="problem-title">Không có visibility</div>
+        <div class="problem-desc">Ban lãnh đạo không thể theo dõi chất lượng support, không biết KH nào đang gặp vấn đề cho đến khi quá muộn.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon blue">📊</div>
+        <div class="problem-title">Dữ liệu bị lãng phí</div>
+        <div class="problem-desc">Hàng trăm cuộc hội thoại với KH mỗi ngày không được khai thác — không có insight, không có xu hướng, không cải thiện được sản phẩm.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: GIẢI PHÁP TỔNG THỂ -->
+<section id="solution">
+  <div class="container">
+    <div class="section-label">02 · Giải pháp</div>
+    <h2 class="section-title">Kiến trúc giải pháp AI</h2>
+    <p class="section-sub">Hệ thống gồm 3 lớp hoạt động liên tục: Thu thập dữ liệu → AI phân tích → Dashboard & cảnh báo.</p>
+
+    <div class="solution-banner">
+      <div class="solution-banner-icon">⚡</div>
+      <div>
+        <div class="solution-banner-title">Mục tiêu: AI đọc toàn bộ Zalo group, tóm tắt mỗi ngày, cảnh báo ngay khi có vấn đề</div>
+        <div class="solution-banner-sub">Nhân viên vẫn làm việc bình thường · Sếp nhìn vào dashboard là biết ngay tình trạng · Không bỏ sót KH nào</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="border:var(--border);border-radius:var(--radius-lg);padding:22px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);margin-bottom:10px;">LỚP 1</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Thu thập dữ liệu</div>
+        <div style="font-size:12.5px;color:var(--gray-600);line-height:1.65;">Agent tự động đọc các Zalo group theo lịch hoặc realtime. Dữ liệu được lưu có cấu trúc vào database.</div>
+      </div>
+      <div style="border:var(--border);border-radius:var(--radius-lg);padding:22px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);margin-bottom:10px;">LỚP 2</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;">AI phân tích</div>
+        <div style="font-size:12.5px;color:var(--gray-600);line-height:1.65;">Claude / GPT-4o xử lý nội dung chat: tóm tắt, phân loại vấn đề, phát hiện sentiment tiêu cực, đánh giá response time.</div>
+        <div style="margin-top:12px;background:rgba(180,83,9,0.06);border:1px solid rgba(180,83,9,0.2);border-left:3px solid var(--amber);border-radius:var(--radius);padding:10px 12px;">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--amber);margin-bottom:4px;">BƯỚC TRUNG GIAN BẮT BUỘC</div>
+          <div style="font-size:12px;font-weight:600;color:var(--gray-800);margin-bottom:4px;">Data Masking — Làm sạch dữ liệu</div>
+          <div style="font-size:11.5px;color:var(--gray-600);line-height:1.6;">Toàn bộ thông tin nhận dạng cá nhân (PII) phải được ẩn danh trước khi đẩy lên AI API: số điện thoại, email, số tài khoản, CCCD. Thực hiện bằng Regex hoặc thư viện PII Masking — không để dữ liệu nhạy cảm của KH đi ra ngoài hệ thống.</div>
+        </div>
+      </div>
+      <div style="border:var(--border);border-radius:var(--radius-lg);padding:22px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);margin-bottom:10px;">LỚP 3</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Dashboard & Alert</div>
+        <div style="font-size:12.5px;color:var(--gray-600);line-height:1.65;">Báo cáo hàng ngày tự động gửi email. Alert tức thì khi phát hiện KH bất mãn. KPI nhân viên support theo tuần.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: SO SÁNH -->
+<section id="comparison">
+  <div class="container">
+    <div class="section-label">03 · So sánh phương án</div>
+    <h2 class="section-title">4 phương án triển khai</h2>
+    <p class="section-sub">Đánh giá theo 5 nhóm tiêu chí: Triển khai & vận hành · Chi phí · Rủi ro & bảo mật · Giá trị kinh doanh · Góc nhìn quản trị thời AI.</p>
+
+    <div class="cmp-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th style="width:18%">Tiêu chí</th>
+            <th style="width:20%;text-align:center">PA 1<br>Desktop Agent</th>
+            <th style="width:20%;text-align:center">PA 2<br>Unofficial API</th>
+            <th style="width:20%;text-align:center" class="rec-head">
+              <span class="badge badge-blue">★ Đề xuất</span><br>
+              PA 3 · Hybrid<br>
+              <span style="font-size:10px;font-weight:400;color:var(--gray-400)">Desktop + Zalo OA</span>
+            </th>
+            <th style="width:20%;text-align:center">PA 4<br>Zalo OA thuần</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-row"><td colspan="5">A · Triển khai &amp; vận hành</td></tr>
+          <tr>
+            <td class="col-crit">Tốc độ có kết quả</td>
+            <td>5–7 ngày<div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:90%;background:#1a5cff"></div></div><span class="score-num">9/10</span></div></td>
+            <td>8–10 ngày<div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:75%;background:#d97706"></div></div><span class="score-num">7/10</span></div></td>
+            <td class="rec-col">5–7 ngày (GĐ1)<div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:85%;background:#00875a"></div></div><span class="score-num">8/10</span></div></td>
+            <td>3–5 tuần<div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:30%;background:#7c3aed"></div></div><span class="score-num">3/10</span></div></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Độ ổn định lâu dài</td>
+            <td><span class="dot-r">Thấp</span><div style="font-size:11px;color:var(--gray-400)">Vỡ khi Zalo update UI</div></td>
+            <td><span class="dot-y">Trung bình</span><div style="font-size:11px;color:var(--gray-400)">Rủi ro khi Zalo đổi API ngầm</div></td>
+            <td class="rec-col"><span class="dot-g">Cao sau GĐ2</span><div style="font-size:11px;color:var(--gray-400)">GĐ1 tạm, GĐ2 bền vững</div></td>
+            <td><span class="dot-g">Cao nhất</span><div style="font-size:11px;color:var(--gray-400)">API chính thức, Zalo hỗ trợ</div></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Phụ thuộc vận hành thủ công</td>
+            <td><span class="dot-r">Cao — máy phải bật liên tục</span></td>
+            <td><span class="dot-y">Trung bình</span></td>
+            <td class="rec-col"><span class="dot-y">GĐ1 cần giám sát, GĐ2 tự động</span></td>
+            <td><span class="dot-g">Thấp nhất — server tự chạy</span></td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">B · Chi phí</td></tr>
+          <tr>
+            <td class="col-crit">Chi phí phát triển</td>
+            <td>5–8 triệu</td>
+            <td>3–6 triệu <span class="badge badge-green">Rẻ nhất</span></td>
+            <td class="rec-col">Chi phí inhouse<div style="font-size:11px;color:var(--gray-400);margin-top:2px">Chưa tính chi phí Dev inhouse</div></td>
+            <td>20–40 triệu</td>
+          </tr>
+          <tr>
+            <td class="col-crit">Chi phí vận hành / tháng</td>
+            <td>200k–500k</td>
+            <td>100k–300k <span class="badge badge-green">Thấp nhất</span></td>
+            <td class="rec-col">500k–1.5 triệu</td>
+            <td>1–2 triệu</td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">C · Rủi ro &amp; bảo mật</td></tr>
+          <tr>
+            <td class="col-crit">Rủi ro pháp lý / ToS</td>
+            <td><span class="dot-y">Thấp</span></td>
+            <td><span class="dot-r">Cao — vi phạm ToS Zalo</span> <span class="badge badge-red">Rủi ro</span></td>
+            <td class="rec-col"><span class="dot-g">Không có (sau GĐ2)</span></td>
+            <td><span class="dot-g">Không có — API chính thức</span></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Bảo mật dữ liệu KH</td>
+            <td><span class="dot-y">Trung bình — lưu cục bộ</span></td>
+            <td><span class="dot-r">Rủi ro — qua thư viện bên thứ 3</span></td>
+            <td class="rec-col"><span class="dot-g">Tốt — kiểm soát hoàn toàn GĐ2</span></td>
+            <td><span class="dot-g">Tốt nhất — trong hệ thống công ty</span></td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">D · Giá trị kinh doanh</td></tr>
+          <tr>
+            <td class="col-crit">Chất lượng AI insight</td>
+            <td>Trung bình<div style="font-size:11px;color:var(--gray-400)">OCR dễ sai tiếng Việt</div><div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:50%;background:#1a5cff"></div></div><span class="score-num">5/10</span></div></td>
+            <td>Tốt<div style="font-size:11px;color:var(--gray-400)">Text trực tiếp, ít nhiễu</div><div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:70%;background:#d97706"></div></div><span class="score-num">7/10</span></div></td>
+            <td class="rec-col">Cao (GĐ2)<div style="font-size:11px;color:var(--gray-400)">Text sạch từ API</div><div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:80%;background:#00875a"></div></div><span class="score-num">8/10</span></div></td>
+            <td>Tốt nhất<div style="font-size:11px;color:var(--gray-400)">Realtime, không mất mát</div><div class="score-bar-wrap"><div class="score-track"><div class="score-fill" style="width:100%;background:#7c3aed"></div></div><span class="score-num">10/10</span></div></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Khả năng scale</td>
+            <td><span class="dot-r">Không scale — nghẽn máy</span></td>
+            <td><span class="dot-y">Trung bình</span></td>
+            <td class="rec-col"><span class="dot-g">Scale tốt sau GĐ2</span></td>
+            <td><span class="dot-g">Scale không giới hạn</span></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Tích hợp hệ thống (CRM, PM)</td>
+            <td><span class="dot-r">Khó — chỉ ra email/file</span></td>
+            <td><span class="dot-y">Trung bình</span></td>
+            <td class="rec-col"><span class="dot-g">Tốt — webhook push vào CRM</span></td>
+            <td><span class="dot-g">Tốt nhất — API chuẩn</span></td>
+          </tr>
+
+          <tr class="group-row"><td colspan="5">E · Góc nhìn quản trị thời AI</td></tr>
+          <tr>
+            <td class="col-crit">Nâng cấp AI model mới</td>
+            <td><span class="dot-y">Có nhưng thủ công</span></td>
+            <td><span class="dot-y">Có nhưng thủ công</span></td>
+            <td class="rec-col"><span class="dot-g">Dễ — đổi API key là xong</span></td>
+            <td><span class="dot-g">Dễ nhất — kiến trúc tách biệt</span></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Dữ liệu thành tài sản công ty</td>
+            <td><span class="dot-r">Không — không có cấu trúc</span></td>
+            <td><span class="dot-y">Một phần — rủi ro mất khi bị khóa</span></td>
+            <td class="rec-col"><span class="dot-g">Có (GĐ2) — data asset lâu dài</span></td>
+            <td><span class="dot-g">Tốt nhất — data sạch, có cấu trúc</span></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Mở rộng tính năng AI tương lai</td>
+            <td><span class="dot-r">Giới hạn</span></td>
+            <td><span class="dot-r">Rủi ro — nền tảng không ổn định</span></td>
+            <td class="rec-col"><span class="dot-g">Mở — auto-reply, AI coaching NV</span></td>
+            <td><span class="dot-g">Tốt nhất</span></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Quy trình insight có owner rõ</td>
+            <td><span class="dot-r">Không rõ</span></td>
+            <td><span class="dot-y">Một phần</span></td>
+            <td class="rec-col"><span class="dot-g">Thiết kế được ngay từ đầu</span></td>
+            <td><span class="dot-g">Tốt nhất — phân quyền rõ</span></td>
+          </tr>
+          <tr>
+            <td class="col-crit">Thay đổi quy trình nội bộ</td>
+            <td><span class="dot-g">Không cần</span></td>
+            <td><span class="dot-g">Không cần</span></td>
+            <td class="rec-col"><span class="dot-y">Có nhưng từ từ — không gây sốc</span></td>
+            <td><span class="dot-r">Thay đổi lớn — toàn bộ KH đổi kênh</span></td>
+          </tr>
+
+          <tr class="group-row total-row">
+            <td class="col-crit" style="font-size:13px;font-weight:700;color:var(--black)">Tổng đánh giá</td>
+            <td style="text-align:center"><span class="total-score">5.2</span><div style="font-size:10px;color:var(--gray-400)">/10</div></td>
+            <td style="text-align:center"><span class="total-score">4.8</span><div style="font-size:10px;color:var(--gray-400)">/10</div></td>
+            <td class="rec-last" style="text-align:center"><span class="total-score" style="color:var(--accent)">8.5</span><div style="font-size:11px;color:var(--accent);font-weight:600">Tối ưu nhất</div></td>
+            <td style="text-align:center"><span class="total-score">7.8</span><div style="font-size:10px;color:var(--gray-400)">/10</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: QUY TRÌNH -->
+<section id="process">
+  <div class="container">
+    <div class="section-label">04 · Quy trình triển khai</div>
+    <h2 class="section-title">PA3 · Hybrid — 10 bước chi tiết</h2>
+    <p class="section-sub">Chia làm 2 giai đoạn độc lập. Giai đoạn 1 cho kết quả ngay trong tuần đầu. Giai đoạn 2 chạy song song để xây nền tảng bền vững.</p>
+
+    <div class="phase-banner phase-1">Giai đoạn 1 — Desktop Agent (tuần 1–2, có kết quả ngay)</div>
+    <table class="process-table">
+      <thead>
+        <tr>
+          <th style="width:15%">Bước</th>
+          <th style="width:18%">Yêu cầu đầu vào</th>
+          <th style="width:20%">Kết quả cần đạt</th>
+          <th style="width:20%">Rủi ro</th>
+          <th style="width:19%">Phương án thay thế</th>
+          <th style="width:8%">Thời gian</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="step-badge step-b">1</span><div class="step-name">Chuẩn bị máy & môi trường</div><div class="step-sub">Setup nền tảng chạy agent</div></td>
+          <td>Máy Windows/Mac thường xuyên bật · Zalo PC đã cài · Danh sách group KH cần theo dõi · Python 3.10+ được cài</td>
+          <td><span class="dot-g">Máy chạy ổn định, Zalo PC mở sẵn</span><br><span class="dot-g">Danh sách group liệt kê đầy đủ</span><br><span class="dot-g">n8n/Python cài đặt xong</span></td>
+          <td><span class="dot-y">Máy tắt đột xuất → agent dừng</span><br><span class="dot-y">Zalo PC bị đăng xuất → mất kết nối</span></td>
+          <td>Dùng VPS Windows (~200k/tháng) để không phụ thuộc máy vật lý</td>
+          <td><span class="time-chip">1–2 ngày</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-b">2</span><div class="step-name">Cài & cấu hình n8n</div><div class="step-sub">Công cụ tự động hóa trung tâm</div></td>
+          <td>Dev biết dùng n8n hoặc Make.com · Lịch chạy báo cáo đã xác định (ví dụ: 7h sáng mỗi ngày)</td>
+          <td><span class="dot-g">n8n chạy được, workflow mẫu thành công</span><br><span class="dot-g">Lịch tự động đã thiết lập</span></td>
+          <td><span class="dot-y">Dev không quen → mất thêm 2–3 ngày</span><br><span class="dot-y">Xung đột phiên bản Python</span></td>
+          <td>Thay bằng Make.com (dễ hơn, gói free). Hoặc script Python thuần nếu dev thích code.</td>
+          <td><span class="time-chip">1–2 ngày</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-b">3</span><div class="step-name">Đọc chat bằng OCR</div><div class="step-sub">Chụp màn hình → chuyển thành text</div></td>
+          <td>Zalo PC đang mở đúng group · Thư viện OCR: Tesseract hoặc Google Vision API · Script tự động click theo danh sách group</td>
+          <td><span class="dot-g">Agent tự mở từng group, cuộn đọc tin mới</span><br><span class="dot-g">Text trích xuất chính xác ≥ 80%</span><br><span class="dot-g">Dữ liệu thô lưu theo từng group</span></td>
+          <td><span class="dot-r">OCR sai chữ tiếng Việt có dấu → insight kém</span><br><span class="dot-y">Zalo update UI → script lỗi vị trí click</span></td>
+          <td>Dùng Google Vision API thay Tesseract (~500đ/1000 ảnh, nhận dạng tiếng Việt tốt hơn nhiều)</td>
+          <td><span class="time-chip">2–3 ngày</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-b">4</span><div class="step-name">Kết nối AI phân tích</div><div class="step-sub">Gửi text vào Claude/GPT xử lý</div></td>
+          <td>API key Claude hoặc GPT-4o · Prompt mẫu định nghĩa rõ output cần: tóm tắt, phân loại, cảnh báo · <strong>Text đã qua xử lý ẩn danh (PII Masking)</strong> — dùng Regex ẩn toàn bộ số điện thoại, email, thông tin tài chính trước khi đẩy lên Claude/GPT-4o để tuân thủ bảo mật</td>
+          <td><span class="dot-g">AI tóm tắt được nội dung từng group</span><br><span class="dot-g">Phân loại: khiếu nại / kỹ thuật / yêu cầu mới</span><br><span class="dot-g">Phát hiện KH chưa được phản hồi quá 4 giờ</span></td>
+          <td><span class="dot-y">Prompt chưa tốt → AI tóm tắt sai trọng tâm</span><br><span class="dot-y">Chi phí API tăng nếu nhiều group lớn</span></td>
+          <td>Dành 1–2 ngày tinh chỉnh prompt. Lọc chỉ gửi tin nhắn mới (delta) để tiết kiệm chi phí API.</td>
+          <td><span class="time-chip">1–2 ngày</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-b">5</span><div class="step-name">Thiết lập đầu ra báo cáo</div><div class="step-sub">Gửi insight đến đúng người</div></td>
+          <td>Email nhận báo cáo đã xác định · Hoặc Google Sheet / Zalo group nội bộ · Template báo cáo đã được duyệt nội dung</td>
+          <td><span class="dot-g">Báo cáo tự động gửi lúc 7h30 mỗi ngày</span><br><span class="dot-g">Cảnh báo tức thì khi KH có vấn đề</span><br><span class="dot-g">Người nhận biết cần làm gì ngay sau khi đọc</span></td>
+          <td><span class="dot-y">Báo cáo quá dài → không ai đọc</span><br><span class="dot-y">Không có người chịu trách nhiệm xử lý cảnh báo</span></td>
+          <td>Giới hạn báo cáo tối đa 1 trang A4. Phân công ngay ai nhận cảnh báo group nào, xử lý trong bao lâu.</td>
+          <td><span class="time-chip">1 ngày</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="phase-banner phase-2">Giai đoạn 2 — Zalo OA + Webhook (tháng 2–3, nền tảng bền vững)</div>
+    <table class="process-table">
+      <thead>
+        <tr>
+          <th style="width:15%">Bước</th>
+          <th style="width:18%">Yêu cầu đầu vào</th>
+          <th style="width:20%">Kết quả cần đạt</th>
+          <th style="width:20%">Rủi ro</th>
+          <th style="width:19%">Phương án thay thế</th>
+          <th style="width:8%">Thời gian</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="step-badge step-g">6</span><div class="step-name">Đăng ký Zalo OA</div><div class="step-sub">Kênh chính thức doanh nghiệp</div></td>
+          <td>Giấy phép đăng ký kinh doanh KAS · Email doanh nghiệp · Quyết định scope: OA dùng để hỗ trợ KH, thông báo, hay cả hai</td>
+          <td><span class="dot-g">OA được duyệt, có badge xác minh</span><br><span class="dot-g">Có API key + webhook endpoint từ Zalo Developer Portal</span></td>
+          <td><span class="dot-y">Zalo duyệt chậm 3–7 ngày làm việc</span><br><span class="dot-y">Hồ sơ thiếu → bị từ chối, nộp lại</span></td>
+          <td>Chuẩn bị đầy đủ hồ sơ trước khi nộp. Làm song song GĐ1 để không lãng phí thời gian chờ.</td>
+          <td><span class="time-chip">3–7 ngày</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-g">7</span><div class="step-name">Xây server nhận webhook</div><div class="step-sub">Hạ tầng nhận dữ liệu realtime</div></td>
+          <td>1 dev backend (Node.js hoặc Python) · Server hosting: VPS hoặc cloud · API key Zalo OA từ bước 6</td>
+          <td><span class="dot-g">Server nhận tin nhắn từ Zalo OA &lt;1 giây</span><br><span class="dot-g">Dữ liệu lưu vào database có cấu trúc</span><br><span class="dot-g">Uptime ≥ 99%</span></td>
+          <td><span class="dot-r">Server down → mất dữ liệu chat trong thời gian đó</span><br><span class="dot-y">Dev thiếu kinh nghiệm backend → trễ tiến độ</span></td>
+          <td>Dùng Railway.app hoặc Render.com (~200–500k/tháng). Bật auto-restart và monitoring alert ngay từ đầu.</td>
+          <td><span class="time-chip">1 tuần</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-g">8</span><div class="step-name">Chuyển đổi group KH → OA</div><div class="step-sub">Migration từ group tự phát</div></td>
+          <td>Danh sách KH ưu tiên chuyển trước (KH lớn nhất) · Kịch bản thông báo KH về kênh mới · Nhân viên được training dùng OA</td>
+          <td><span class="dot-g">≥ 50% KH lớn đã chuyển sang OA sau tháng đầu</span><br><span class="dot-g">Nhân viên support dùng OA thành thạo</span><br><span class="dot-g">Không có KH phàn nàn về việc đổi kênh</span></td>
+          <td><span class="dot-r">KH quen dùng group cũ, không muốn đổi</span><br><span class="dot-y">NV dùng 2 kênh song song → loạn thông tin</span></td>
+          <td>Chuyển từng nhóm KH theo mức độ ưu tiên, không chuyển đồng loạt. KH không chịu đổi → tiếp tục dùng GĐ1 theo dõi.</td>
+          <td><span class="time-chip">2–4 tuần</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-g">9</span><div class="step-name">Nâng cấp AI phân tích</div><div class="step-sub">Từ báo cáo → insight thông minh</div></td>
+          <td>Dữ liệu chat sạch từ webhook ≥ 2 tuần · Prompt cải tiến từ kinh nghiệm GĐ1 · Định nghĩa rõ các loại cảnh báo cần thiết</td>
+          <td><span class="dot-g">Alert realtime khi KH có dấu hiệu bất mãn</span><br><span class="dot-g">Báo cáo tuần: top vấn đề, KPI NV support</span><br><span class="dot-g">Độ chính xác phân loại vấn đề ≥ 90%</span></td>
+          <td><span class="dot-y">Cảnh báo quá nhiều → NV bỏ qua (alert fatigue)</span><br><span class="dot-y">Dữ liệu 2 tuần đầu chưa đủ AI học pattern</span></td>
+          <td>Giới hạn tối đa 3 loại cảnh báo quan trọng nhất. Chạy thử 5–10 group trước, đánh giá rồi mở rộng.</td>
+          <td><span class="time-chip">1–2 tuần</span></td>
+        </tr>
+        <tr>
+          <td><span class="step-badge step-g">10</span><div class="step-name">Dashboard & quy trình vận hành</div><div class="step-sub">Hệ thống chính thức hoàn chỉnh</div></td>
+          <td>Yêu cầu dashboard từ ban lãnh đạo · Phân công rõ ai nhận alert nào · SLA nội bộ: phản hồi KH trong X giờ</td>
+          <td><span class="dot-g">Dashboard realtime: sếp nhìn vào biết ngay toàn bộ KH</span><br><span class="dot-g">Quy trình xử lý alert có owner rõ ràng</span><br><span class="dot-g">Toàn bộ lịch sử chat KH là tài sản dữ liệu công ty</span></td>
+          <td><span class="dot-y">Dashboard xây xong nhưng không ai dùng vì quá phức tạp</span><br><span class="dot-y">Không có SLA → alert tồn đọng, hệ thống mất ý nghĩa</span></td>
+          <td>Bắt đầu bằng Google Data Studio (miễn phí) thay vì xây từ đầu. Thiết lập SLA ngay tuần đầu vận hành.</td>
+          <td><span class="time-chip">1–2 tuần</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <strong>Điều kiện tiên quyết trước khi bắt đầu:</strong> (1) Xác định người chịu trách nhiệm kỹ thuật — dev nội bộ hay thuê freelance. (2) Người chịu trách nhiệm vận hành hàng ngày — ai theo dõi hệ thống, ai xử lý khi lỗi. (3) Ngân sách được phê duyệt cho cả 2 giai đoạn. Thiếu một trong ba, dự án sẽ đình trệ sau 2–3 tuần.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-label">05 · Timeline</div>
+    <h2 class="section-title">Lộ trình 12 tuần</h2>
+    <p class="section-sub">Giai đoạn 1 hoàn thành trong 2 tuần đầu. Giai đoạn 2 chạy song song từ tuần 2 đến tuần 12.</p>
+
+    <div class="timeline-grid">
+      <div class="tl-row">
+        <div class="tl-name" style="font-size:11px;color:var(--gray-400);font-weight:400">Tuần</div>
+        <div style="flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:2px;">
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">1</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">2</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">3</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">4</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">5</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">6</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">7</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">8</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">9</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">10</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">11</div>
+          <div style="font-size:10px;color:var(--gray-400);text-align:center">12</div>
+        </div>
+        <div class="tl-note"></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Bước 1–2<br><span style="font-size:11px;font-weight:400;color:var(--gray-400)">Chuẩn bị & n8n</span></div>
+        <div class="tl-track"><div class="tl-fill" style="width:16.6%;background:var(--accent)"><span class="tl-text">2 ngày</span></div></div>
+        <div class="tl-note"><span class="badge badge-blue">GĐ1</span></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Bước 3–4<br><span style="font-size:11px;font-weight:400;color:var(--gray-400)">OCR + AI</span></div>
+        <div class="tl-track"><div class="tl-fill" style="width:25%;background:var(--accent)"><span class="tl-text">3–5 ngày</span></div></div>
+        <div class="tl-note"><span class="badge badge-blue">GĐ1</span></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Bước 5<br><span style="font-size:11px;font-weight:400;color:var(--gray-400)">Báo cáo đầu tiên</span></div>
+        <div class="tl-track"><div class="tl-fill" style="width:16.6%;background:#10b981"><span class="tl-text">✓ Tuần 1</span></div></div>
+        <div class="tl-note" style="color:var(--green);font-weight:600;font-size:11px;">Có kết quả ngay</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Bước 6<br><span style="font-size:11px;font-weight:400;color:var(--gray-400)">Đăng ký Zalo OA</span></div>
+        <div class="tl-track" style="position:relative;">
+          <div style="position:absolute;left:8.3%;width:16.6%;height:100%;background:var(--green);border-radius:4px;display:flex;align-items:center;padding-left:8px;"><span class="tl-text">Chờ duyệt</span></div>
+        </div>
+        <div class="tl-note"><span class="badge badge-green">GĐ2 · song song</span></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Bước 7<br><span style="font-size:11px;font-weight:400;color:var(--gray-400)">Xây server webhook</span></div>
+        <div class="tl-track" style="position:relative;">
+          <div style="position:absolute;left:16.6%;width:25%;height:100%;background:var(--green);border-radius:4px;display:flex;align-items:center;padding-left:8px;"><span class="tl-text">1 tuần dev</span></div>
+        </div>
+        <div class="tl-note"><span class="badge badge-green">GĐ2</span></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Bước 8<br><span style="font-size:11px;font-weight:400;color:var(--gray-400)">Chuyển đổi KH → OA</span></div>
+        <div class="tl-track" style="position:relative;">
+          <div style="position:absolute;left:33.3%;width:41.6%;height:100%;background:var(--green);border-radius:4px;display:flex;align-items:center;padding-left:8px;"><span class="tl-text">2–4 tuần chuyển dần</span></div>
+        </div>
+        <div class="tl-note"><span class="badge badge-green">GĐ2</span></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Bước 9–10<br><span style="font-size:11px;font-weight:400;color:var(--gray-400)">AI + Dashboard</span></div>
+        <div class="tl-track" style="position:relative;">
+          <div style="position:absolute;left:66.6%;width:33.3%;height:100%;background:var(--green);border-radius:4px;display:flex;align-items:center;padding-left:8px;"><span class="tl-text">Dashboard hoàn chỉnh</span></div>
+        </div>
+        <div class="tl-note" style="color:var(--green);font-weight:600;font-size:11px;">Hệ thống bền vững</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: CHI PHÍ -->
+<section id="cost">
+  <div class="container">
+    <div class="section-label">06 · Chi phí</div>
+    <h2 class="section-title">Ước tính ngân sách PA3</h2>
+    <p class="section-sub">Tổng chi phí khởi động thấp. ROI rõ ràng khi so với chi phí mất KH do support kém.</p>
+
+    <div class="cost-grid">
+      <div class="cost-card">
+        <div class="cost-card-title">Chi phí phát triển (1 lần)</div>
+        <div class="cost-row"><span class="cost-item">Dev inhouse — Giai đoạn 1</span><span class="cost-amount">Chi phí nhân sự nội bộ</span></div>
+        <div class="cost-row"><span class="cost-item">Dev inhouse — Giai đoạn 2</span><span class="cost-amount">Chi phí nhân sự nội bộ</span></div>
+        <div class="cost-row"><span class="cost-item">Google Vision API (setup)</span><span class="cost-amount">~500k</span></div>
+        <div class="cost-row" style="border-top:2px solid var(--black);margin-top:4px;padding-top:8px"><span class="cost-item" style="font-weight:700">Tổng phát triển</span><span class="cost-amount" style="font-size:16px;color:var(--accent)">~500k</span></div>
+        <div style="margin-top:8px;font-size:11px;color:var(--gray-400);font-style:italic;">* Chưa tính chi phí Dev inhouse</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-card-title">Chi phí vận hành / tháng</div>
+        <div class="cost-row"><span class="cost-item">Claude API / GPT-4o</span><span class="cost-amount">200k–800k</span></div>
+        <div class="cost-row"><span class="cost-item">Server hosting (Railway/Render)</span><span class="cost-amount">200k–500k</span></div>
+        <div class="cost-row"><span class="cost-item">Zalo OA (sau GĐ2)</span><span class="cost-amount">~200k</span></div>
+        <div class="cost-row"><span class="cost-item">n8n Cloud (tùy chọn)</span><span class="cost-amount">~500k</span></div>
+        <div class="cost-row" style="border-top:2px solid var(--black);margin-top:4px;padding-top:8px"><span class="cost-item" style="font-weight:700">Tổng vận hành / tháng</span><span class="cost-amount" style="font-size:16px;color:var(--accent)">500k–1.5 triệu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: KẾT LUẬN -->
+<section id="recommendation">
+  <div class="container">
+    <div class="section-label">07 · Kết luận & Đề xuất</div>
+    <h2 class="section-title">Khuyến nghị triển khai</h2>
+
+    <div class="rec-card">
+      <div class="rec-card-header">
+        <div class="rec-icon">★</div>
+        <div>
+          <div class="rec-title">PA3 · Hybrid — Desktop Agent + Zalo OA</div>
+          <div class="rec-sub">Phương án duy nhất vừa cho kết quả ngay trong tuần đầu, vừa xây được nền tảng dữ liệu bền vững cho tương lai. Không đánh đổi tốc độ lấy chất lượng.</div>
+        </div>
+      </div>
+      <div class="rec-points">
+        <div class="rec-point">
+          <div class="rec-point-label">Kết quả tuần 1</div>
+          <div class="rec-point-val">Báo cáo hàng ngày chạy tự động</div>
+        </div>
+        <div class="rec-point">
+          <div class="rec-point-label">Tháng 3</div>
+          <div class="rec-point-val">Dashboard realtime + alert KH</div>
+        </div>
+        <div class="rec-point">
+          <div class="rec-point-label">Dài hạn</div>
+          <div class="rec-point-val">Dữ liệu KH là tài sản công ty</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="font-size:18px;margin-bottom:18px;">3 điều kiện tiên quyết</div>
+    <div class="conditions-grid">
+      <div class="cond-card">
+        <div class="cond-num">01</div>
+        <div class="cond-title">Nguồn lực kỹ thuật</div>
+        <div class="cond-desc">Xác định dev nội bộ hay thuê freelance ngay tuần này. Không có dev → không bắt đầu được Bước 2. Freelance phù hợp: biết Python/Node.js + n8n, có kinh nghiệm làm automation.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-num">02</div>
+        <div class="cond-title">Người vận hành hàng ngày</div>
+        <div class="cond-desc">Phân công 1 người chịu trách nhiệm theo dõi hệ thống, nhận alert và xử lý khi có lỗi. Không có người này, hệ thống sẽ "chết" sau 2–3 tuần không ai để ý.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-num">03</div>
+        <div class="cond-title">Ngân sách được phê duyệt</div>
+        <div class="cond-desc">Phê duyệt ngân sách Dev inhouse cho cả 2 giai đoạn + ~500k Google Vision API setup trước khi bắt đầu. Nếu chỉ phê duyệt GĐ1 mà không có cam kết GĐ2, sẽ mắc kẹt ở giải pháp tạm thời mãi.</div>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="verdict-title">Nhận định quản trị</div>
+      <div class="verdict-text">PA4 về lý thuyết là chuẩn nhất nhưng không có kết quả trong 30 ngày đầu và yêu cầu thay đổi quy trình lớn — không phù hợp giai đoạn công ty cần ra quyết định nhanh. PA2 bị loại vì rủi ro bảo mật dữ liệu KH không thể chấp nhận ở cấp doanh nghiệp. PA1 chỉ phù hợp làm thử nghiệm. <strong>PA3 thắng vì 3 lý do: có kết quả ngay tuần 1 để sếp thấy, dữ liệu KH trở thành tài sản lâu dài, và nền tảng đủ tốt để upgrade AI model mới bất cứ lúc nào khi công nghệ tiến hóa.</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI SECTION -->
+<section id="roi" style="background:var(--gray-100);border-top:var(--border);">
+  <div class="container">
+    <div class="section-label">07 · ROI &amp; Giá trị kinh doanh</div>
+    <h2 class="section-title">Đầu tư bao nhiêu — Thu lại bao nhiêu</h2>
+    <p class="section-sub">Ước tính dựa trên quy mô thực tế: hơn 100 KH active, giá trị hợp đồng dao động 10 triệu – 500 triệu/năm.</p>
+
+    <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px;">
+      <div style="background:var(--black);color:var(--white);padding:16px 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.85;">
+        <div>Kịch bản</div>
+        <div style="text-align:center;">Giả định</div>
+        <div style="text-align:center;">Giá trị bảo toàn</div>
+        <div style="text-align:center;">ROI</div>
+      </div>
+
+      <div style="padding:0 24px;">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding:16px 0;border-bottom:var(--border);align-items:center;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:3px;">Giữ chân KH có nguy cơ rời đi</div>
+            <div style="font-size:12px;color:var(--gray-400);line-height:1.5;">Phát hiện sớm KH bất mãn → xử lý kịp thời trước khi họ hủy hợp đồng. Với 100+ KH, ước tính 2–3 KH/năm có thể bị mất nếu không có hệ thống cảnh báo.</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">2 KH/năm</div>
+            <div style="font-size:11px;color:var(--gray-400);">mức thấp nhất</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--green);">100–400M</div>
+            <div style="font-size:11px;color:var(--gray-400);">tùy giá trị hợp đồng</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--green);">4x – 16x</div>
+            <div style="font-size:11px;color:var(--gray-400);">so với chi phí đầu tư</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding:16px 0;border-bottom:var(--border);align-items:center;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:3px;">Giảm thời gian xử lý khiếu nại</div>
+            <div style="font-size:12px;color:var(--gray-400);line-height:1.5;">Hiện tại nhân viên mất thời gian đọc lại toàn bộ lịch sử chat để nắm context. AI tóm tắt giúp tiết kiệm 30–60 phút/người/ngày cho đội support.</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">5 nhân viên support</div>
+            <div style="font-size:11px;color:var(--gray-400);">~30 phút/người/ngày</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--accent);">~15M/năm</div>
+            <div style="font-size:11px;color:var(--gray-400);">chi phí nhân sự tiết kiệm</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--accent);">~0.6x</div>
+            <div style="font-size:11px;color:var(--gray-400);">hoàn vốn trong năm đầu</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding:16px 0;border-bottom:var(--border);align-items:center;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:3px;">Tăng tỷ lệ gia hạn hợp đồng</div>
+            <div style="font-size:12px;color:var(--gray-400);line-height:1.5;">KH được chăm sóc tốt hơn → tỷ lệ gia hạn tăng. Nếu chỉ cần giữ thêm 3–5% KH gia hạn mỗi năm, đã đủ bù đắp toàn bộ chi phí hệ thống.</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">+3–5% gia hạn</div>
+            <div style="font-size:11px;color:var(--gray-400);">trên 100 KH</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--green);">150–500M</div>
+            <div style="font-size:11px;color:var(--gray-400);">doanh thu tăng thêm</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--green);">6x – 20x</div>
+            <div style="font-size:11px;color:var(--gray-400);">so với chi phí đầu tư</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding:16px 0;align-items:center;">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:3px;">Dữ liệu KH thành tài sản công ty</div>
+            <div style="font-size:12px;color:var(--gray-400);line-height:1.5;">Toàn bộ lịch sử hội thoại được lưu có cấu trúc — dùng để train AI nội bộ, phân tích hành vi KH, cải thiện sản phẩm. Giá trị này tăng theo thời gian.</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">Dài hạn</div>
+            <div style="font-size:11px;color:var(--gray-400);">giá trị tích lũy</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--amber);">Khó định lượng</div>
+            <div style="font-size:11px;color:var(--gray-400);">nhưng là lợi thế cạnh tranh</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;font-weight:700;color:var(--amber);">Chiến lược</div>
+            <div style="font-size:11px;color:var(--gray-400);">không thể mua lại sau</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:22px;">
+        <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Chi phí đầu tư</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:var(--border);">
+            <div>
+              <span style="font-size:12.5px;color:var(--gray-700);">Chi phí phát triển (1 lần)</span>
+              <div style="font-size:11px;color:var(--gray-400);font-style:italic;margin-top:2px;">Chưa tính chi phí Dev inhouse</div>
+            </div>
+            <span style="font-size:14px;font-weight:700;color:var(--gray-800);">~500k</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:var(--border);">
+            <span style="font-size:12.5px;color:var(--gray-700);">Vận hành hàng tháng</span>
+            <span style="font-size:14px;font-weight:700;color:var(--gray-800);">500k–1.5 triệu</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:var(--border);">
+            <span style="font-size:12.5px;color:var(--gray-700);">Chi phí vận hành năm đầu</span>
+            <span style="font-size:14px;font-weight:700;color:var(--gray-800);">6–18 triệu</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span style="font-size:13px;font-weight:600;color:var(--gray-800);">Tổng năm đầu</span>
+              <div style="font-size:11px;color:var(--gray-400);font-style:italic;margin-top:2px;">Chưa tính chi phí Dev inhouse</div>
+            </div>
+            <span style="font-size:18px;font-weight:700;color:var(--accent);">~6.5–18.5 triệu</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--black);border-radius:var(--radius-lg);padding:22px;color:var(--white);">
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Điểm hoà vốn</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.75;margin-bottom:16px;">
+          Chỉ cần hệ thống giúp giữ lại <strong style="color:white;">1 khách hàng có hợp đồng từ 50 triệu trở lên</strong> là đã thu hồi toàn bộ chi phí đầu tư năm đầu.
+        </div>
+        <div style="background:rgba(255,255,255,0.07);border-radius:var(--radius);padding:14px;">
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:6px;">Với danh mục 100+ KH của KAS:</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.7;">Xác suất có ít nhất 1–2 KH đang có dấu hiệu bất mãn mà không ai biết là <strong style="color:white;">rất cao</strong>. Mỗi KH mất đi không chỉ là mất doanh thu — còn mất chi phí tái tìm kiếm KH mới thay thế (~3–5x chi phí giữ chân).</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;background:rgba(0,135,90,0.06);border:1px solid rgba(0,135,90,0.2);border-left:4px solid var(--green);border-radius:var(--radius-lg);padding:18px 22px;">
+      <div style="font-size:12px;font-weight:600;color:var(--green);margin-bottom:6px;">Lưu ý về ước tính ROI</div>
+      <div style="font-size:12.5px;color:var(--gray-600);line-height:1.7;">Các con số trên là ước tính thận trọng dựa trên quy mô thực tế của KAS. Giá trị thực tế có thể cao hơn hoặc thấp hơn tùy thuộc vào: (1) tỷ lệ KH hiện đang có vấn đề chưa được phát hiện, (2) tốc độ nhân viên phản ứng với cảnh báo, (3) chất lượng quy trình xử lý sau khi hệ thống cảnh báo. ROI chỉ có ý nghĩa khi đi kèm quy trình hành động rõ ràng.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY SECTION -->
+<section id="strategy">
+  <div class="container">
+    <div class="section-label">08 · Chiến lược dài hạn · Thời đại AI Agents</div>
+    <h2 class="section-title">Bức tranh xa hơn — KAS AI Intelligence Roadmap</h2>
+    <p class="section-sub">4 phương án PA1–PA4 đúng cho bài toán hôm nay. Nhưng AI đang thay đổi từng tháng. Đây là chiến lược 18 tháng để KAS không chỉ giải quyết bài toán trước mắt mà xây lợi thế cạnh tranh bền vững.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px;">
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;text-align:center;">
+        <div style="font-size:26px;font-weight:700;color:var(--accent);line-height:1.1;">80%</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;line-height:1.5;">vấn đề CS xử lý tự động<br>vào 2029 · Gartner</div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;text-align:center;">
+        <div style="font-size:26px;font-weight:700;color:var(--green);line-height:1.1;">56%</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;line-height:1.5;">tương tác support dùng<br>Agentic AI · giữa 2026 · Cisco</div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;text-align:center;">
+        <div style="font-size:26px;font-weight:700;color:var(--amber);line-height:1.1;">40%</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;line-height:1.5;">tăng năng suất khi tích hợp<br>Agentic AI · McKinsey</div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;text-align:center;">
+        <div style="font-size:26px;font-weight:700;color:var(--gray-800);line-height:1.1;">$50B</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;line-height:1.5;">quy mô thị trường AI agent<br>vào 2030 · CB Insights</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(180,83,9,0.06);border:1px solid rgba(180,83,9,0.2);border-left:4px solid var(--amber);border-radius:var(--radius-lg);padding:18px 22px;margin-bottom:28px;">
+      <div style="font-size:12px;font-weight:600;color:var(--amber);margin-bottom:6px;">Cảnh báo chiến lược</div>
+      <div style="font-size:13px;color:var(--gray-600);line-height:1.75;">4 phương án PA1–PA4 đang tư duy theo mô hình <strong style="color:var(--gray-800);">"AI làm thư ký — đọc và báo cáo"</strong>. Thế giới AI Agent đang chuyển sang <strong style="color:var(--gray-800);">"AI làm việc — tự quyết định và hành động"</strong>. Công ty nào xây nền tảng dữ liệu đúng ngay từ đầu sẽ có lợi thế 12–18 tháng so với đối thủ — và lợi thế đó không thể mua được, chỉ có thể tích lũy theo thời gian.</div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;">4 giai đoạn chiến lược — 18 tháng</div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px;">
+
+      <div style="border:var(--border);border-top:3px solid var(--accent);border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="padding:16px;background:rgba(26,92,255,0.04);">
+          <div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Giai đoạn 1</div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);line-height:1.3;margin-bottom:4px;">Nền tảng dữ liệu & quan sát</div>
+          <div style="font-size:11px;color:var(--gray-400);">Tháng 1–2 · Ngay bây giờ</div>
+        </div>
+        <div style="padding:14px 16px;border-top:var(--border);display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;">Làm gì</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--accent);flex-shrink:0;">›</span>PA3 Hybrid — thu thập dữ liệu Zalo, AI tóm tắt hàng ngày</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--accent);flex-shrink:0;">›</span>Database lưu trữ có cấu trúc toàn bộ chat KH</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--accent);flex-shrink:0;">›</span>Đo baseline: response time, loại vấn đề lặp lại</div>
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Tư duy</div>
+          <div style="font-size:12px;color:var(--gray-600);">AI = thư ký, con người ra quyết định</div>
+          <div style="margin-top:8px;background:var(--accent-light);border-radius:var(--radius);padding:10px 12px;font-size:11px;color:var(--accent);font-weight:500;line-height:1.5;">Kết quả: Dữ liệu sạch + biết baseline hiện tại</div>
+        </div>
+      </div>
+
+      <div style="border:var(--border);border-top:3px solid var(--green);border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="padding:16px;background:rgba(0,135,90,0.04);">
+          <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Giai đoạn 2</div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);line-height:1.3;margin-bottom:4px;">AI hỗ trợ quyết định</div>
+          <div style="font-size:11px;color:var(--gray-400);">Tháng 3–5 · 2026</div>
+        </div>
+        <div style="padding:14px 16px;border-top:var(--border);display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;">Làm gì</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--green);flex-shrink:0;">›</span>Customer Health Score — chấm điểm từng KH mỗi ngày</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--green);flex-shrink:0;">›</span>Tích hợp đa nguồn: Zalo + email + ticket + hợp đồng</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--green);flex-shrink:0;">›</span>AI gợi ý hành động cho nhân viên (không tự làm)</div>
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Tư duy</div>
+          <div style="font-size:12px;color:var(--gray-600);">AI = co-pilot, con người execute</div>
+          <div style="margin-top:8px;background:var(--green-light);border-radius:var(--radius);padding:10px 12px;font-size:11px;color:var(--green);font-weight:500;line-height:1.5;">Kết quả: Biết trước KH sắp rời đi 2–4 tuần trước</div>
+        </div>
+      </div>
+
+      <div style="border:var(--border);border-top:3px solid var(--amber);border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="padding:16px;background:rgba(180,83,9,0.04);">
+          <div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Giai đoạn 3</div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);line-height:1.3;margin-bottom:4px;">Agentic workflow</div>
+          <div style="font-size:11px;color:var(--gray-400);">Tháng 6–9 · 2026</div>
+        </div>
+        <div style="padding:14px 16px;border-top:var(--border);display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;">Làm gì</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--amber);flex-shrink:0;">›</span>AI tự phản hồi KH theo template đã duyệt</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--amber);flex-shrink:0;">›</span>AI tự leo thang issue đến đúng người khi có rủi ro</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:var(--amber);flex-shrink:0;">›</span>AI tự chuẩn bị brief & báo cáo QBR từng KH</div>
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Tư duy</div>
+          <div style="font-size:12px;color:var(--gray-600);">AI = executor trong vùng an toàn định nghĩa sẵn</div>
+          <div style="margin-top:8px;background:var(--amber-light);border-radius:var(--radius);padding:10px 12px;font-size:11px;color:var(--amber);font-weight:500;line-height:1.5;">Kết quả: NV tập trung việc giá trị cao, AI lo phần còn lại</div>
+        </div>
+      </div>
+
+      <div style="border:var(--border);border-top:3px solid #7c3aed;border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="padding:16px;background:rgba(124,58,237,0.04);">
+          <div style="font-size:10px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;">Giai đoạn 4</div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);line-height:1.3;margin-bottom:4px;">Autonomous intelligence</div>
+          <div style="font-size:11px;color:var(--gray-400);">Tháng 10–18 · 2026–2027</div>
+        </div>
+        <div style="padding:14px 16px;border-top:var(--border);display:flex;flex-direction:column;gap:7px;">
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;">Làm gì</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:#7c3aed;flex-shrink:0;">›</span>Multi-agent: nhiều AI phối hợp end-to-end</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:#7c3aed;flex-shrink:0;">›</span>Churn prediction độ chính xác ≥ 85%</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.5;display:flex;gap:6px;"><span style="color:#7c3aed;flex-shrink:0;">›</span>Train AI nội bộ từ data 100+ KH của KAS</div>
+          <div style="font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;">Tư duy</div>
+          <div style="font-size:12px;color:var(--gray-600);">AI = autonomous system, người giám sát</div>
+          <div style="margin-top:8px;background:#f3f0ff;border-radius:var(--radius);padding:10px 12px;font-size:11px;color:#7c3aed;font-weight:500;line-height:1.5;">Kết quả: Lợi thế cạnh tranh không thể copy nhanh</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;">6 AI Agents KAS cần xây — theo thứ tự ưu tiên</div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px;">
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;">Agent 01 · GĐ1</div>
+          <span style="background:var(--accent-light);color:var(--accent);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;">Tuần 1–2</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:7px;">Zalo Reader Agent</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.65;margin-bottom:10px;">Đọc, tóm tắt và phân loại nội dung chat theo từng group KH mỗi ngày. Output: báo cáo sáng + alert cơ bản.</div>
+        <div style="border-top:var(--border);padding-top:8px;font-size:11px;color:var(--gray-400);">PA3 Hybrid là nền tảng để chạy agent này</div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.07em;">Agent 02 · GĐ2</div>
+          <span style="background:var(--green-light);color:var(--green);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;">Tháng 3–4</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:7px;">Health Score Agent</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.65;margin-bottom:10px;">Tổng hợp dữ liệu đa nguồn, chấm điểm sức khỏe từng KH theo thời gian thực. Phát hiện xu hướng xấu trước khi thành vấn đề.</div>
+        <div style="border-top:var(--border);padding-top:8px;font-size:11px;color:var(--gray-400);">Cần ≥ 6 tuần dữ liệu từ Agent 01</div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.07em;">Agent 03 · GĐ2</div>
+          <span style="background:var(--green-light);color:var(--green);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;">Tháng 4–5</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:7px;">Alert &amp; Routing Agent</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.65;margin-bottom:10px;">Khi Health Score giảm dưới ngưỡng, tự động cảnh báo đúng người phụ trách kèm context đầy đủ và gợi ý hành động cụ thể.</div>
+        <div style="border-top:var(--border);padding-top:8px;font-size:11px;color:var(--gray-400);">Chạy song song với Health Score Agent</div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.07em;">Agent 04 · GĐ3</div>
+          <span style="background:var(--amber-light);color:var(--amber);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;">Tháng 6–7</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:7px;">Auto-Response Agent</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.65;margin-bottom:10px;">Tự phản hồi KH theo playbook đã duyệt trong các trường hợp tiêu chuẩn. Tự leo thang lên người khi gặp tình huống ngoài phạm vi.</div>
+        <div style="border-top:var(--border);padding-top:8px;font-size:11px;color:var(--gray-400);">Cần playbook + SLA được xác định rõ trước</div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.07em;">Agent 05 · GĐ3</div>
+          <span style="background:var(--amber-light);color:var(--amber);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;">Tháng 7–8</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:7px;">QBR Prep Agent</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.65;margin-bottom:10px;">Tự tổng hợp lịch sử KH, tạo báo cáo review dự án hàng tuần/tháng. PM tiết kiệm 3–4 giờ/tuần không cần làm deck thủ công.</div>
+        <div style="border-top:var(--border);padding-top:8px;font-size:11px;color:var(--gray-400);">Dùng được ngay khi có đủ dữ liệu từ GĐ1</div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="font-size:10px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.07em;">Agent 06 · GĐ4</div>
+          <span style="background:#f3f0ff;color:#7c3aed;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;">Tháng 10+</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:7px;">Churn Prediction Agent</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.65;margin-bottom:10px;">Phân tích pattern hành vi từ 100+ KH, dự đoán xác suất rời đi 30–60 ngày trước. Tự trigger intervention workflow.</div>
+        <div style="border-top:var(--border);padding-top:8px;font-size:11px;color:var(--gray-400);">Cần ≥ 6 tháng dữ liệu lịch sử sạch</div>
+      </div>
+
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;">4 nguyên tắc vàng — khi AI thay đổi từng ngày</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0;">
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:5px;">Sở hữu dữ liệu trước, build tính năng sau</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.65;">Mọi AI model đều có thể nâng cấp — nhưng dữ liệu lịch sử KH thì không thể tạo lại. Bắt đầu lưu trữ có cấu trúc ngay hôm nay là quyết định quan trọng nhất của toàn bộ chiến lược.</div>
+        </div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--green-light);color:var(--green);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:5px;">Zalo là kênh đầu vào, không phải hệ thống</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.65;">Build lớp trung gian độc lập với Zalo. Khi AI agent mới ra đời, chỉ cần kết nối vào lớp đó — không phải rebuild từ đầu. Zalo có thể thay đổi chính sách bất cứ lúc nào.</div>
+        </div>
+      </div>
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--amber-light);color:var(--amber);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:5px;">Mỗi giai đoạn có kết quả đo được trước khi chuyển tiếp</div>
+          <div style="font-size:12px;color:var(--gray-600);line-height:1.65;">Không chạy GĐ2 nếu GĐ1 chưa có dữ liệu đáng tin. Không chạy GĐ3 nếu chưa có playbook xử lý rõ ràng. Tốc độ đúng quan trọng hơn tốc độ nhanh.</div>
+        </div>
+      </div>
+      <div style="background:var(--black);border-radius:var(--radius-lg);padding:20px;display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:5px;">Cập nhật chiến lược mỗi quý</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.65;">AI đang thay đổi theo tháng. Đánh giá lại roadmap mỗi 3 tháng — không phải mỗi năm. Điều gì đúng hôm nay có thể đã bị vượt qua vào tháng 9/2026.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POC SECTION -->
+<section id="poc" style="background:var(--gray-100);border-top:var(--border);">
+  <div class="container">
+    <div class="section-label">09 · Proof of Concept · Minh hoạ thực tế</div>
+    <h2 class="section-title">AI đọc Zalo group — Output trông như thế nào?</h2>
+    <p class="section-sub">Demo mô phỏng dựa trên kịch bản thực tế của KAS: group hỗ trợ khách hàng chuỗi F&B, có PM + kỹ thuật KAS + nhiều người phía KH. Đây là output AI sẽ tạo ra mỗi sáng.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
+
+      <!-- ZALO-STYLE LEFT PANEL -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Input — Nội dung chat trong group Zalo</div>
+
+        <!-- Zalo app frame -->
+        <div style="border-radius:14px;overflow:hidden;border:1px solid #d0cec8;">
+          <!-- Zalo header bar -->
+          <div style="background:#0068ff;padding:0">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;">
+              <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">[KAS] Chuỗi Phở Việt — POS</div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.75);">8 thành viên</div>
+              </div>
+              <div style="display:flex;gap:14px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat area -->
+          <div style="background:#ebf0f4;padding:12px 10px;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;">
+
+            <!-- Date divider -->
+            <div style="text-align:center;"><span style="background:rgba(0,0,0,0.12);color:#555;font-size:10px;padding:3px 10px;border-radius:10px;">Thứ Ba, 24/03/2026</span></div>
+
+            <!-- Message: Minh KH -->
+            <div style="display:flex;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#e74c3c;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">M</div>
+              <div style="max-width:78%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;font-weight:600;">Minh · Quản lý Q.1</div>
+                <div style="background:white;border-radius:0 10px 10px 10px;padding:8px 12px;font-size:12.5px;color:#222;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Anh ơi sáng nay mở máy POS không lên được, cả bàn thu ngân đứng chờ rồi 😰</div>
+                <div style="font-size:10px;color:#999;margin-top:2px;">08:12</div>
+              </div>
+            </div>
+
+            <!-- Message: Hùng KH -->
+            <div style="display:flex;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#e67e22;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">H</div>
+              <div style="max-width:78%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;font-weight:600;">Hùng · IT nội bộ</div>
+                <div style="background:white;border-radius:0 10px 10px 10px;padding:8px 12px;font-size:12.5px;color:#222;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Em thử restart rồi vẫn lỗi màn hình trắng, log báo "connection timeout"</div>
+                <div style="font-size:10px;color:#999;margin-top:2px;">08:14</div>
+              </div>
+            </div>
+
+            <!-- Message: Tuấn KAS -->
+            <div style="display:flex;flex-direction:row-reverse;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#0068ff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">T</div>
+              <div style="max-width:78%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;text-align:right;font-weight:600;">Tuấn · KAS Kỹ thuật</div>
+                <div style="background:#d4e8ff;border-radius:10px 0 10px 10px;padding:8px 12px;font-size:12.5px;color:#222;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Anh cho em xem IP server không? Em check thử</div>
+                <div style="font-size:10px;color:#999;margin-top:2px;text-align:right;">08:31</div>
+              </div>
+            </div>
+
+            <!-- Gap indicator -->
+            <div style="text-align:center;"><span style="background:rgba(220,53,53,0.12);color:#c0392b;font-size:10px;font-weight:600;padding:3px 12px;border-radius:10px;">⚠ 17 phút không có phản hồi</span></div>
+
+            <!-- Message: Minh urgent -->
+            <div style="display:flex;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#e74c3c;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">M</div>
+              <div style="max-width:78%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;font-weight:600;">Minh · Quản lý Q.1</div>
+                <div style="background:#fff0f0;border:1px solid #fcc;border-radius:0 10px 10px 10px;padding:8px 12px;font-size:12.5px;color:#c0392b;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Anh ơi khách đang xếp hàng dài rồi mà chưa giải quyết được, bên em đang rất gấp đây 😤</div>
+                <div style="font-size:10px;color:#999;margin-top:2px;">08:48</div>
+              </div>
+            </div>
+
+            <!-- Message: Lan GD -->
+            <div style="display:flex;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#8e44ad;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">L</div>
+              <div style="max-width:78%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;font-weight:600;">Lan · Giám đốc vận hành</div>
+                <div style="background:white;border-radius:0 10px 10px 10px;padding:8px 12px;font-size:12.5px;color:#222;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Tôi muốn biết KAS xử lý vấn đề này trong bao lâu? Đây là <strong>lần thứ 3 tháng này</strong> rồi</div>
+                <div style="font-size:10px;color:#999;margin-top:2px;">08:52</div>
+              </div>
+            </div>
+
+            <!-- Message: Nam KAS PM -->
+            <div style="display:flex;flex-direction:row-reverse;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#0068ff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">N</div>
+              <div style="max-width:78%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;text-align:right;font-weight:600;">Nam · KAS PM</div>
+                <div style="background:#d4e8ff;border-radius:10px 0 10px 10px;padding:8px 12px;font-size:12.5px;color:#222;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Dạ em xin lỗi, team đang xử lý. Tuấn đang remote vào server rồi ạ</div>
+                <div style="font-size:10px;color:#999;margin-top:2px;text-align:right;">09:05</div>
+              </div>
+            </div>
+
+            <!-- Message: Tuấn fixed -->
+            <div style="display:flex;flex-direction:row-reverse;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#0068ff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">T</div>
+              <div style="max-width:78%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;text-align:right;font-weight:600;">Tuấn · KAS Kỹ thuật</div>
+                <div style="background:#d4e8ff;border-radius:10px 0 10px 10px;padding:8px 12px;font-size:12.5px;color:#222;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Đã fix xong ạ, lỗi do certificate hết hạn. POS đã lên lại bình thường rồi ✅</div>
+                <div style="font-size:10px;color:#999;margin-top:2px;text-align:right;">09:18</div>
+              </div>
+            </div>
+
+            <!-- Message: Lan final -->
+            <div style="display:flex;gap:8px;align-items:flex-end;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#8e44ad;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;flex-shrink:0;">L</div>
+              <div style="max-width:82%;">
+                <div style="font-size:10px;color:#666;margin-bottom:3px;font-weight:600;">Lan · Giám đốc vận hành</div>
+                <div style="background:white;border-radius:0 10px 10px 10px;padding:8px 12px;font-size:12.5px;color:#222;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,0.08);">Vấn đề này đã xảy ra 3 lần rồi, KAS có kế hoạch gì để không lặp lại không? Tôi cần câu trả lời <strong>bằng văn bản</strong></div>
+                <div style="font-size:10px;color:#999;margin-top:2px;">09:21</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zalo input bar -->
+          <div style="background:white;border-top:1px solid #e0deda;padding:8px 12px;display:flex;align-items:center;gap:10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <div style="flex:1;background:#f4f3ef;border-radius:20px;padding:7px 14px;font-size:12px;color:#aaa;">Nhập tin nhắn...</div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0068ff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTPUT with animation -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Output — Báo cáo AI tạo tự động lúc 7:30 sáng hôm sau</div>
+
+        <div id="poc-output" style="background:var(--white);border:2px solid var(--accent);border-radius:var(--radius-lg);padding:20px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;">
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:var(--border);">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--gray-800);">[KAS] Chuỗi Phở Việt — POS Support</div>
+              <div style="font-size:11px;color:var(--gray-400);">Báo cáo ngày 24/03/2026 · AI tổng hợp lúc 07:30</div>
+            </div>
+            <span id="poc-badge" style="background:var(--red-light);color:var(--red);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;opacity:0;transition:opacity .4s ease .8s;">CẢNH BÁO</span>
+          </div>
+
+          <div class="poc-row" style="margin-bottom:14px;opacity:0;transform:translateX(-8px);transition:opacity .5s ease .4s,transform .5s ease .4s;">
+            <div style="font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Tóm tắt sự cố</div>
+            <div style="font-size:12.5px;color:var(--gray-700);line-height:1.7;">Hệ thống POS tại chi nhánh Q.1 ngừng hoạt động lúc 08:12. Nguyên nhân: SSL certificate hết hạn. Thời gian phản hồi đầu tiên: <strong style="color:var(--red)">19 phút</strong>. Thời gian khắc phục: <strong>66 phút</strong>. Sự cố xảy ra trong giờ cao điểm sáng.</div>
+          </div>
+
+          <div class="poc-row" style="margin-bottom:14px;opacity:0;transform:translateX(-8px);transition:opacity .5s ease .65s,transform .5s ease .65s;">
+            <div style="font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Phân loại vấn đề</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span style="background:var(--red-light);color:var(--red);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Lỗi hệ thống nghiêm trọng</span>
+              <span style="background:var(--amber-light);color:var(--amber);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Phàn nàn lặp lại (3 lần/tháng)</span>
+              <span style="background:var(--accent-light);color:var(--accent);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Yêu cầu phản hồi văn bản</span>
+            </div>
+          </div>
+
+          <div class="poc-row" style="margin-bottom:14px;background:rgba(192,57,43,0.05);border-left:3px solid var(--red);border-radius:0 var(--radius) var(--radius) 0;padding:10px 14px;opacity:0;transform:translateX(-8px);transition:opacity .5s ease .9s,transform .5s ease .9s;">
+            <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Cảnh báo rủi ro mất KH</div>
+            <div style="font-size:12px;color:var(--gray-700);line-height:1.6;">Giám đốc vận hành (Lan) thể hiện tone tiêu cực rõ ràng, đã yêu cầu cam kết bằng văn bản. Đây là tín hiệu churn sớm cần xử lý ngay trong 24h.</div>
+          </div>
+
+          <div class="poc-row" style="margin-bottom:14px;opacity:0;transform:translateX(-8px);transition:opacity .5s ease 1.1s,transform .5s ease 1.1s;">
+            <div style="font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Hành động cần làm ngay</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="font-size:12px;color:var(--gray-700);display:flex;gap:8px;"><span style="color:var(--accent);font-weight:700;flex-shrink:0;">1.</span>PM Nam: Gửi email chính thức xin lỗi + cam kết quy trình xử lý mới cho bà Lan trước 12:00 hôm nay</div>
+              <div style="font-size:12px;color:var(--gray-700);display:flex;gap:8px;"><span style="color:var(--accent);font-weight:700;flex-shrink:0;">2.</span>Kỹ thuật: Audit toàn bộ certificate của các KH khác, gia hạn trước khi hết hạn</div>
+              <div style="font-size:12px;color:var(--gray-700);display:flex;gap:8px;"><span style="color:var(--accent);font-weight:700;flex-shrink:0;">3.</span>Setup monitoring tự động cảnh báo certificate sắp hết hạn 30 ngày trước</div>
+            </div>
+          </div>
+
+          <div class="poc-row" style="border-top:var(--border);padding-top:12px;display:flex;justify-content:space-between;font-size:11px;color:var(--gray-400);opacity:0;transition:opacity .5s ease 1.3s;">
+            <span>Phụ trách: Nam (PM) · Tuấn (KT)</span>
+            <span>Health Score KH: <strong style="color:var(--red)">42/100 ▼</strong></span>
+          </div>
+        </div>
+
+        <button id="poc-btn" onclick="runPocAnim()" style="margin-top:10px;width:100%;padding:11px;background:var(--accent);color:white;border:none;border-radius:var(--radius);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;">
+          <span id="poc-btn-icon">▶</span>
+          <span id="poc-btn-text">Chạy demo — Xem AI phân tích</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="background:var(--white);border:var(--border);border-left:4px solid var(--accent);border-radius:var(--radius-lg);padding:18px 22px;">
+      <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:6px;">Đây là output AI tạo ra — không phải con người ngồi viết</div>
+      <div style="font-size:12.5px;color:var(--gray-600);line-height:1.75;">Toàn bộ báo cáo trên được AI tổng hợp tự động từ nội dung chat thô trong vòng dưới 30 giây. Không cần nhân viên đọc lại lịch sử, không cần viết tay. Mỗi sáng sếp nhận được báo cáo tương tự cho <strong style="color:var(--gray-800);">tất cả 100+ group KH</strong> — điều không thể làm thủ công được.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes poc-spin { to { transform: rotate(360deg); } }
+@keyframes poc-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes poc-bar { from{width:0} to{width:100%} }
+@keyframes poc-pop { from{opacity:0;transform:scale(.96) translateY(6px)} to{opacity:1;transform:scale(1) translateY(0)} }
+.poc-step-enter { animation: poc-pop .4s ease forwards; }
+</style>
+
+<script>
+let pocRunning = false;
+
+function resetPoc() {
+  const out = document.getElementById('poc-output');
+  const badge = document.getElementById('poc-badge');
+  out.style.opacity = '0';
+  out.style.transform = 'translateY(12px)';
+  badge.style.opacity = '0';
+  document.querySelectorAll('.poc-row').forEach(r => {
+    r.style.opacity = '0';
+    r.style.transform = 'translateX(-10px)';
+    r.style.transition = 'none';
+  });
+  const overlay = document.getElementById('poc-loading');
+  if (overlay) overlay.remove();
+}
+
+function showLoading() {
+  const container = document.getElementById('poc-output');
+  const overlay = document.createElement('div');
+  overlay.id = 'poc-loading';
+  overlay.style.cssText = `
+    position:absolute;inset:0;background:rgba(248,246,241,0.96);
+    border-radius:14px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;z-index:10;
+  `;
+  overlay.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:18px;height:18px;border:2.5px solid #e8e6e0;border-top-color:#1a5cff;border-radius:50%;animation:poc-spin .7s linear infinite;"></div>
+      <span id="poc-status" style="font-size:12.5px;font-weight:600;color:#1a5cff;">Đang đọc nội dung Zalo group...</span>
+    </div>
+    <div style="width:220px;height:4px;background:#e8e6e0;border-radius:2px;overflow:hidden;">
+      <div id="poc-progress" style="height:4px;background:#1a5cff;border-radius:2px;width:0;transition:width .4s ease;"></div>
+    </div>
+    <div id="poc-log" style="font-size:11px;color:#9e9c96;text-align:center;line-height:1.7;min-height:36px;"></div>
+  `;
+  container.style.position = 'relative';
+  container.appendChild(overlay);
+  return overlay;
+}
+
+async function runPocAnim() {
+  if (pocRunning) return;
+  pocRunning = true;
+
+  const btn = document.getElementById('poc-btn');
+  const btnText = document.getElementById('poc-btn-text');
+  const btnIcon = document.getElementById('poc-btn-icon');
+  btn.disabled = true;
+  btnIcon.innerHTML = '<div style="width:12px;height:12px;border:2px solid rgba(255,255,255,0.4);border-top-color:white;border-radius:50%;animation:poc-spin .7s linear infinite;display:inline-block;"></div>';
+  btnText.textContent = 'AI đang phân tích...';
+
+  resetPoc();
+  await sleep(120);
+
+  const out = document.getElementById('poc-output');
+  const badge = document.getElementById('poc-badge');
+  out.style.transition = 'opacity .3s ease, transform .3s ease';
+  out.style.opacity = '1';
+  out.style.transform = 'translateY(0)';
+
+  const overlay = showLoading();
+  const status = document.getElementById('poc-status');
+  const progress = document.getElementById('poc-progress');
+  const log = document.getElementById('poc-log');
+
+  const steps = [
+    { pct: 15, msg: 'Đang đọc nội dung Zalo group...', log: '📥 Tìm thấy 9 tin nhắn mới' },
+    { pct: 32, msg: 'Đang ẩn danh dữ liệu (PII Masking)...', log: '🔒 Đã ẩn SĐT, email · Dữ liệu sạch' },
+    { pct: 55, msg: 'Gửi vào Claude AI để phân tích...', log: '🤖 Model: claude-sonnet · Đang xử lý' },
+    { pct: 72, msg: 'AI đang phân loại vấn đề...', log: '⚡ Phát hiện 3 loại vấn đề · 1 cảnh báo' },
+    { pct: 88, msg: 'Tổng hợp hành động cần làm...', log: '✅ Tạo 3 action items · Gán người phụ trách' },
+    { pct: 100, msg: 'Hoàn tất — Báo cáo đã sẵn sàng', log: '📊 Thời gian xử lý: 2.4 giây' },
+  ];
+
+  for (const step of steps) {
+    status.textContent = step.msg;
+    log.textContent = step.log;
+    progress.style.width = step.pct + '%';
+    await sleep(step.pct === 100 ? 400 : 520);
+  }
+
+  await sleep(300);
+  overlay.style.transition = 'opacity .35s ease';
+  overlay.style.opacity = '0';
+  await sleep(360);
+  overlay.remove();
+
+  badge.style.transition = 'opacity .4s ease';
+  badge.style.opacity = '1';
+
+  const rows = document.querySelectorAll('.poc-row');
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    r.style.transition = 'none';
+    r.style.opacity = '0';
+    r.style.transform = 'translateY(8px)';
+    await sleep(30);
+    r.style.transition = 'opacity .45s ease, transform .45s ease';
+    r.style.opacity = '1';
+    r.style.transform = 'translateY(0)';
+    await sleep(220);
+  }
+
+  btn.disabled = false;
+  btnIcon.textContent = '↺';
+  btnText.textContent = 'Chạy lại demo';
+  pocRunning = false;
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+window.addEventListener('load', () => setTimeout(runPocAnim, 800));
+</script>
+
+<!-- RISK SECTION -->
+<section id="risk" style="border-top:var(--border);">
+  <div class="container">
+    <div class="section-label">10 · Rủi ro & Kế hoạch Backup</div>
+    <h2 class="section-title">Nếu làm mà thất bại — mất gì? Làm gì tiếp?</h2>
+    <p class="section-sub">Đánh giá thẳng thắn 4 kịch bản xấu nhất và phương án dự phòng cụ thể cho từng trường hợp.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="background:rgba(192,57,43,0.06);border-bottom:var(--border);padding:14px 18px;display:flex;align-items:center;gap:10px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;"></span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">Zalo thay đổi chính sách / cập nhật UI</div>
+            <div style="font-size:11px;color:var(--gray-400);">Xác suất: Cao · Tác động: Trung bình</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Mất gì?</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">GĐ1 (Desktop Agent) ngừng hoạt động. Mất vài ngày đến vài tuần không có báo cáo tự động.</div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Backup plan</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">GĐ2 (Zalo OA chính thức) không bị ảnh hưởng. Đây là lý do phải chạy song song GĐ2 ngay từ tuần 2 — không đợi GĐ1 ổn định mới làm.</div>
+          </div>
+          <div style="background:var(--green-light);border-radius:var(--radius);padding:8px 12px;font-size:11.5px;color:var(--green);font-weight:500;">Thiệt hại tối đa: Gián đoạn báo cáo 1–2 tuần. Không mất dữ liệu, không mất tiền.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="background:rgba(192,57,43,0.06);border-bottom:var(--border);padding:14px 18px;display:flex;align-items:center;gap:10px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;"></span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">Nhân viên không dùng hệ thống</div>
+            <div style="font-size:11px;color:var(--gray-400);">Xác suất: Trung bình · Tác động: Cao</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Mất gì?</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">Hệ thống chạy nhưng không ai đọc báo cáo, không ai xử lý alert. Tiền đầu tư không tạo ra giá trị.</div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Backup plan</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">Thiết lập KPI gắn với hệ thống ngay từ đầu: response time, số alert xử lý/tuần. Báo cáo gửi thẳng vào Zalo nội bộ — không phải email. Sếp review số liệu này trong weekly meeting.</div>
+          </div>
+          <div style="background:var(--amber-light);border-radius:var(--radius);padding:8px 12px;font-size:11.5px;color:var(--amber);font-weight:500;">Phòng ngừa: Phân công người chịu trách nhiệm cụ thể trước khi launch, không phải sau.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="background:rgba(192,57,43,0.06);border-bottom:var(--border);padding:14px 18px;display:flex;align-items:center;gap:10px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;"></span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">Dev inhouse bị quá tải / nghỉ việc giữa chừng</div>
+            <div style="font-size:11px;color:var(--gray-400);">Xác suất: Trung bình · Tác động: Cao</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Mất gì?</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">Dự án đình trệ. Nếu không có documentation đầy đủ, người mới không thể tiếp quản được hệ thống.</div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Backup plan</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">Yêu cầu dev viết documentation song song với code từ ngày đầu. Dùng n8n / Make.com thay vì code thuần Python — giao diện visual, người không biết code vẫn hiểu và chỉnh sửa được.</div>
+          </div>
+          <div style="background:var(--amber-light);border-radius:var(--radius);padding:8px 12px;font-size:11.5px;color:var(--amber);font-weight:500;">Chi phí chuyển giao: 1–2 ngày training người mới nếu có documentation tốt.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+        <div style="background:rgba(192,57,43,0.06);border-bottom:var(--border);padding:14px 18px;display:flex;align-items:center;gap:10px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;"></span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--gray-800);">Dữ liệu KH bị lộ qua AI API</div>
+            <div style="font-size:11px;color:var(--gray-400);">Xác suất: Thấp · Tác động: Rất cao</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Mất gì?</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">Uy tín công ty với KH. Nguy cơ tranh chấp hợp đồng nếu hợp đồng có điều khoản bảo mật dữ liệu.</div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Backup plan</div>
+            <div style="font-size:12.5px;color:var(--gray-600);line-height:1.6;">PII Masking bắt buộc trước khi gửi lên AI (đã thiết kế trong Lớp 2). Dùng Claude API Enterprise hoặc GPT Azure — dữ liệu không được dùng để train model. Lưu log đầy đủ để audit khi cần.</div>
+          </div>
+          <div style="background:var(--green-light);border-radius:var(--radius);padding:8px 12px;font-size:11.5px;color:var(--green);font-weight:500;">Đã giảm thiểu rủi ro này bằng bước Data Masking trong kiến trúc hệ thống.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background:var(--black);border-radius:var(--radius-lg);padding:24px 28px;">
+      <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Kịch bản xấu nhất tổng thể</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);margin-bottom:6px;">Nếu GĐ1 thất bại hoàn toàn</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7;">Mất ~500k Google Vision API + thời gian dev inhouse. Không mất thêm gì. Dừng GĐ1, chuyển thẳng sang GĐ2 (Zalo OA) — vốn là hướng bền vững hơn.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);margin-bottom:6px;">Nếu cả 2 giai đoạn thất bại</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7;">Mất chi phí vận hành AI API (~6–18 triệu/năm) + thời gian dev inhouse. Bài học: có đầy đủ dữ liệu về hành vi KH — vẫn có giá trị để dùng cho mục đích khác.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);margin-bottom:6px;">Điều không thể mất được</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7;">Dữ liệu lịch sử KH đã được lưu trữ từ ngày 1 — dù hệ thống có fail, đây là tài sản vẫn còn nguyên và có thể dùng lại bất cứ lúc nào.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">KAS Technology · Giải pháp AI Zalo Intelligence</div>
+      <div class="footer-note">Chuẩn bị bởi Dương Quang Nghị · Tháng 3/2026</div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRINT BUTTON -->
+<button class="print-btn no-print" onclick="window.print()">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  In / Xuất PDF
+</button>
+
+<script>
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    this.classList.add('active');
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      document.querySelectorAll('.nav-item').forEach(i => {
+        i.classList.toggle('active', i.getAttribute('href') === '#' + id);
+      });
+      const activeItem = document.querySelector(`.nav-item[href="#${id}"]`);
+      if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
